@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Konzept Schwangerschafts-App</title>
-<meta name="claude:search" content="Anklickbares Konzept für eine Schwangerschafts-App auf Deutsch. Ein Handy-Entwurf zeigt vier Bereiche (Baby, Termine, Essen, Ich) mit einer animierten 3D-Babyfigur und drei Farbwelten. Darunter stehen Funktionen, Bildvorgaben zum Kopieren, Store-Regeln und ein Plan zum Abhaken. App prototype, wireframe, roadmap.">
+<meta name="claude:search" content="Anklickbares Konzept für eine Schwangerschafts-App auf Deutsch. Ein Handy-Entwurf in warmem Rot zeigt vier Bereiche (Baby, Termine, Essen, Ich) mit einer drehbaren 3D-Babyfigur, die je Woche wächst, und einem nachgestellten Herzton. Darunter stehen Funktionen, Store-Regeln, ein Plan zum Abhaken und offene Themen. App prototype, wireframe, roadmap.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -40,7 +40,11 @@ svg.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.9;st
 [data-look=c] .phone{--p-bg:#17183c;--p-ink:#f0edff;--p-card:#25275a;--p-ac:#8f7bff;--p-mute:#b9b5e0;--p-tint:#333573;--on:#fff}
 .view{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
 .stage{position:absolute;inset:0;background:radial-gradient(85% 60% at 50% 42%,var(--s1),var(--s2) 58%,var(--s3));color:var(--on);overflow:hidden}
-canvas#gl,#fb{position:absolute;left:50%;top:44%;width:372px;height:372px;transform:translate(-50%,-50%) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,1.3,.5,1);-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
+canvas#gl,#fb{position:absolute;left:50%;top:44%;width:372px;height:372px;transform:translate(-50%,-50%) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,1.3,.5,1);-webkit-mask:radial-gradient(closest-side,#000 82%,transparent 100%);mask:radial-gradient(closest-side,#000 82%,transparent 100%);touch-action:pan-y;cursor:grab;outline-offset:-20px}canvas#gl:active{cursor:grabbing}
+.puls{position:absolute;inset:0;background:radial-gradient(50% 34% at 50% 44%,rgb(255 120 90/.55),transparent);opacity:0;pointer-events:none}
+.turn{position:absolute;left:50%;top:15.5%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-weight:800;pointer-events:none;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{margin-left:-16px}50%{margin-left:16px}}
+.g.on{background:#fff;color:#c93a28}.g .i{width:1.4em}
 .bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgb(255 255 255/.5),rgb(255 255 255/.06) 60%);animation:up 9s linear infinite}
 @keyframes up{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-560px);opacity:0}}
 .top{position:absolute;left:22px;right:16px;top:20px;display:flex;justify-content:space-between;align-items:flex-start}
@@ -116,7 +120,7 @@ nav button[aria-current=page]{color:var(--p-ac);background:var(--p-tint)}
 .soft .who{background:var(--bg)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px clamp(18px,3vw,40px)}.facts h3{margin-bottom:6px}
 a{color:var(--hot)}.ask{background:var(--s3);color:#fff;background:light-dark(#6b1a24,#43121b)}
-.ask ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.ask .num{font-size:44px;color:#ffb9a6}
+.ask ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.ask h3{color:#ffb9a6;margin-bottom:4px}
 .ask p{color:#ffe6de}
 @media(max-width:1000px){.hero .in{grid-template-columns:1fr}.worlds,.ask ol{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.worlds,.ask ol,.facts,.ways,.prompt{grid-template-columns:1fr}.step{grid-template-columns:44px minmax(0,1fr)}.step .who{grid-column:2;justify-self:start}.hero{padding-inline:12px}}
@@ -126,16 +130,16 @@ a{color:var(--hot)}.ask{background:var(--s3);color:#fff;background:light-dark(#6
 <section class="band hero" id="hero" data-look="a"><div class="in">
  <div class="lead">
   <h1>Alles rund ums Baby an einem Ort, fast ohne Text</h1>
-  <p>Das Handy ist anklickbar: Woche schieben, Baby antippen, Glas füllen, Essen prüfen.</p>
-  <div class="pick"><b>Farbwelt wählen</b><div class="row" id="looks">
-   <button class="chip" data-l="a" aria-pressed="true"><span class="dot" style="background:#c94b3c"></span>Warmes Licht</button>
-   <button class="chip" data-l="b" aria-pressed="false"><span class="dot" style="background:#ffc6b3"></span>Heller Morgen</button>
-   <button class="chip" data-l="c" aria-pressed="false"><span class="dot" style="background:#5b58a8"></span>Mondnacht</button></div></div>
+  <p>Dreh das Baby mit dem Finger. Tippe auf das Herz und hör es schlagen. Schieb die Woche und hör, wie sich das Tempo ändert.</p>
+  <div class="pick"><b>Herzton wählen</b><div class="row" id="tones">
+   <button class="chip" data-t="dumpf" aria-pressed="true">Gedämpft</button>
+   <button class="chip" data-t="weich" aria-pressed="false">Ganz weich</button>
+   <button class="chip" data-t="echo" aria-pressed="false">Wie beim Ultraschall</button></div></div>
   <div class="pick"><b>Situation ansehen</b><div class="row" id="modes">
    <button class="chip" data-m="start" aria-pressed="false">Erster Start</button>
    <button class="chip" data-m="app" aria-pressed="true">Schwanger</button>
    <button class="chip" data-m="da" aria-pressed="false">Baby ist da</button></div></div>
-  <p style="font-size:15px">Die Babyfigur ist ein Platzhalter, die Termine und Werte im Handy sind Beispiele.</p>
+  <p style="font-size:15px">Der Herzton ist nachgestellt, im üblichen Tempo der Woche. Termine und Werte im Handy sind Beispiele.</p>
  </div>
  <div class="phone"><div class="scr" id="scr"></div></div>
 </div></section>
@@ -152,15 +156,17 @@ a{color:var(--hot)}.ask{background:var(--s3);color:#fff;background:light-dark(#6
 </div></section>
 
 <section class="band"><div class="in">
- <h2>Das Baby wächst mit, ohne Früchte</h2>
- <div class="ways">
-  <div><h3>Weg 1: Bilder aus ChatGPT</h3><ul><li>Am realistischsten</li><li>Du erzeugst 12 Bilder mit den Vorgaben unten</li><li>Ich stelle sie frei, blende weich über, lasse sie schweben und atmen</li><li>Schwierig: 12-mal dasselbe Baby, richtige Finger und Größenverhältnisse</li></ul></div>
-  <div><h3>Weg 2: die 3D-Figur von oben</h3><ul><li>Halb realistisch, sofort da, kostenlos</li><li>Wächst stufenlos, dreht und bewegt sich wirklich</li><li>Immer dasselbe Baby, passt sich jeder Farbwelt an</li><li>Ich kann sie noch deutlich verfeinern</li></ul></div>
- </div>
- <p>Mein Vorschlag: Mach zuerst nur das Bild für Woche 20. Dann legen wir beide nebeneinander und entscheiden. Statt Früchten zeigt der Knopf „Größe“ im Handy das Baby neben einer Hand.</p>
- <h3>Bildvorgaben für ChatGPT</h3>
+ <h2>Ein Baby für alle Wochen</h2>
+ <p>Tippe auf eine Woche, dann zeigt das Handy sie oben. Die Größe zeigt der Knopf mit der Hand, Früchte gibt es nicht mehr.</p>
  <div class="strip" id="strip"></div>
- <div class="prompt soft" style="background:var(--soft)"><p id="ptxt"></p><button class="btn" id="copy">Kopieren</button></div>
+ <div class="facts">
+  <div><h3>Drehen und kippen</h3><p>Mit dem Finger von allen Seiten ansehen. Doppelt tippen stellt das Baby zurück.</p></div>
+  <div><h3>Herzschlag</h3><p>Ton, Leuchten und Vibration im selben Takt. Rund 110 Schläge in Woche 6, 170 in Woche 10, 140 in Woche 20, 130 am Termin. <a href="https://radiopaedia.org/articles/fetal-heart-rate-in-the-first-and-second-trimester">Quelle: Radiopaedia</a></p></div>
+  <div><h3>Klar als nachgestellt erkennbar</h3><p>Die App hört nicht das echte Herz. Das steht beim ersten Antippen dabei, damit niemand sich fälschlich beruhigt fühlt.</p></div>
+  <div><h3>Kommt noch: Leben</h3><p>Daumen nuckeln, strampeln, Schluckauf und gähnen, jeweils ab der passenden Woche.</p></div>
+  <div><h3>Kommt noch: Feinheiten</h3><p>Flaum und Haare, zartere Haut in den frühen Wochen, mehr Zwischenstufen zwischen Woche 6 und 10.</p></div>
+  <div><h3>Kommt noch: flüssig überall</h3><p>Ich wandle die Figur in ein leichtes 3D-Modell um, damit sie auch auf älteren Handys ruhig läuft.</p></div>
+ </div>
 </div></section>
 
 <section class="band soft"><div class="in">
@@ -182,17 +188,21 @@ a{color:var(--hot)}.ask{background:var(--s3);color:#fff;background:light-dark(#6
 </div></section>
 
 <section class="band ask"><div class="in">
- <h2>Vier Entscheidungen, dann lege ich los</h2>
+ <h2>Das besprechen wir noch</h2>
  <ol>
-  <li><div class="num">1</div><h3>Farbwelt</h3><p>Warmes Licht, Heller Morgen oder Mondnacht? Probier alle drei oben aus.</p></li>
-  <li><div class="num">2</div><h3>Name</h3><p>Ohne Treffer in der App-Store-Suche: Lunou, Nestou, Mamalune, Lunabou. Google Play und Markenrecht prüfe ich danach.</p></li>
-  <li><div class="num">3</div><h3>Testbild</h3><p>Bild für Woche 20 aus ChatGPT hier im Chat hochladen.</p></li>
-  <li><div class="num">4</div><h3>Zwei Ergänzungen</h3><p>„Sofort anrufen“ mit Warnzeichen und Notruf, und ein stiller Modus, falls die Schwangerschaft endet. Beides dabei?</p></li>
+  <li><h3>Name</h3><p>MamaLune gibt es in Frankreich schon, als Schwangerschaftsbegleitung. Ähnlich und ohne Treffer: Lunamou, Lunabou, Bidoulune, Nestilune.</p></li>
+  <li><h3>Termine</h3><p>Pfad oder Monatsblatt? Was speichert man bei eigenen Terminen? Wie wird erinnert?</p></li>
+  <li><h3>Essen</h3><p>Suchen, Bilder antippen oder Barcode scannen? Wie sehen Rezepte fast ohne Text aus?</p></li>
+  <li><h3>Ich</h3><p>Checklisten, Arzt-Zettel und Beschwerden im Einzelnen.</p></li>
+  <li><h3>Baby ist da</h3><p>Was gehört in die ersten 8 Wochen?</p></li>
+  <li><h3>Sofort anrufen</h3><p>Warnzeichen als Bilder, Notruf und Klinik mit einem Tipp.</p></li>
+  <li><h3>Stiller Modus</h3><p>Falls eine Schwangerschaft endet: keine Bilder, keine Erinnerungen, sanfter Abschied.</p></li>
+  <li><h3>Erster Start</h3><p>Drei Fragen reichen: Land, Termin, was du nicht isst.</p></li>
  </ol>
 </div></section>
 
 <script type="x-shader" id="frag">precision highp float;
-uniform vec2 R; uniform float T,G,E,C; uniform vec3 L1,L2,SK; // G 0..1 Reife, E 0..1 Embryo-Form
+uniform vec2 R,Q; uniform float T,G,E,C,H; uniform vec3 L1,L2,SK; // G 0..1 Reife, E 0..1 Embryo-Form
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 float smax(float a,float b,float k){return -smin(-a,-b,k);}
 float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
@@ -211,7 +221,7 @@ float embryo(vec3 p){
 }
 float map(vec3 p){
   if(E>.5) return embryo(p);
-  float br=sin(T*1.6)*.012;
+  float br=sin(T*1.6)*.012+H*.01;
   float plump=mix(.76,1.16,G), hd=mix(1.2,.97,G);
   // Kopf
   vec3 h=p-vec3(-.13,.5,0.); h.xy*=rot(-.30+sin(T*.5)*.03); h/=hd;
@@ -226,14 +236,14 @@ float map(vec3 p){
   d=smin(d,length(m-vec3(-.437,-.083,.03))-.021,.022);
   d=smin(d,ell(m-vec3(-.424,-.146,.0),vec3(.036,.018,.058)),.02);       // Lippen
   d=smin(d,ell(m-vec3(-.41,-.186,.0),vec3(.034,.019,.048)),.02);
-  vec3 e=m-vec3(.085,-.075,.318); e.xy*=rot(-.25); e.yz*=rot(.25);
+  vec3 e=m-vec3(.085,-.075,.305); e.xy*=rot(-.25); e.yz*=rot(.12); e.xz*=rot(.28);
   float ear=ell(e,vec3(.062,.096,.03)); ear=smax(ear,-ell(e-vec3(-.008,.0,.024),vec3(.036,.066,.024)),.018);
-  d=smin(d,ear,.022); d*=hd;
+  d=smin(d,ear,.04); d*=hd;
   // Rumpf
   float b=cap(p,vec3(.1,.27,0.),vec3(.3,-.02,0.),.17*plump,.235*plump);
-  b=smin(b,ell(p-vec3(.22,-.24,0.),vec3((.29+br)*plump,.33,(.27+br)*plump)),.16);
+  b=smin(b,ell(p-vec3(.22,-.24,0.),vec3((.29+br)*plump,.33,(.27+br)*plump)),.34);
   b=smin(b,ell(vec3(p.xy,abs(p.z))-vec3(.2,-.56,.09),vec3(.25,.235,.2)*plump),.14);
-  d=smin(d,b,.11);
+  d=smin(d,b,.15);
   // Gliedmassen
   vec3 q=vec3(p.xy,abs(p.z)); float side=p.z>0.?1.:0.; float w=sin(T*.7+side*2.)*.025;
   vec3 el=vec3(-.03,-.2+w,.34),wr=vec3(-.3,.0+w*1.4,.17); 
@@ -264,24 +274,24 @@ float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 a=vec4(0,1,57,5
 vec3 rr(vec3 p){p.xy*=rot(-.15);return p;}
 void main(){
   vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.x,R.y)*1.24; uv+=vec2(-.04,-.06);
-  vec3 ro=vec3(uv,3.),rd=vec3(0.,0.,-1.); float ay=.38+sin(T*.32)*.3, ax=-.06+sin(T*.23)*.05;
+  vec3 ro=vec3(uv,3.),rd=vec3(0.,0.,-1.); float ay=Q.x+sin(T*.32)*.16, ax=Q.y+sin(T*.23)*.04;
   ro.yz*=rot(ax);rd.yz*=rot(ax);ro.xz*=rot(ay);rd.xz*=rot(ay);
   float t=1.7,d; float mn=1.; bool hit=false;
   for(int i=0;i<64;i++){d=map(ro+rd*t);mn=min(mn,d);if(d<.0016){hit=true;break;}t+=d*.92;if(t>4.6)break;}
   if(!hit){float g=exp(-mn*7.)*.16+smoothstep(.007,.0,mn)*.5;gl_FragColor=vec4(L2*g,g);return;}
   vec3 p=ro+rd*t; map(p); float cord=smoothstep(.02,-.02,cordD);
   vec3 n=nrm(p); n=normalize(n+(vec3(n3(p*42.),n3(p*42.+9.),n3(p*42.+17.))-.5)*.10);
-  vec3 l1=vec3(-.5,.75,.55),l2=vec3(.9,.1,-.55); l1.xz*=rot(ay);l2.xz*=rot(ay); l1=normalize(l1);l2=normalize(l2);
+  vec3 l1=vec3(-.5,.75,.55),l2=vec3(.9,.1,-.55); l1.yz*=rot(ax);l2.yz*=rot(ax);l1.xz*=rot(ay);l2.xz*=rot(ay); l1=normalize(l1);l2=normalize(l2);
   float w1=max(0.,(dot(n,l1)+.45)/1.45),rim=pow(1.-max(0.,dot(n,-rd)),2.6);
   float ao=1.;for(int i=1;i<5;i++){float h=.045*float(i);ao-=(h-map(p+n*h))*(1.5/float(i));}ao=clamp(ao,.18,1.);
   float th=0.;for(int i=1;i<4;i++){th+=max(0.,.09*float(i)+map(p+l2*.09*float(i)));}float sss=exp(-max(0.,.55-th)*3.2);
-  float sh=1.,st=.04;for(int i=0;i<14;i++){float q=map(p+l1*st);sh=min(sh,9.*q/st);st+=clamp(q,.03,.14);if(sh<.02)break;}sh=mix(.42,1.,clamp(sh,0.,1.));
+  float sh=1.,st=.04;for(int i=0;i<14;i++){float q=map(p+l1*st);sh=min(sh,4.5*q/st);st+=clamp(q,.03,.14);if(sh<.02)break;}sh=mix(.42,1.,clamp(sh,0.,1.));
   vec3 skin=mix(SK,SK*vec3(1.04,.74,.68),n3(p*5.)*.55+.12); 
   float bl=smoothstep(.62,.9,n3(p*vec3(9.,5.,9.)+3.))*mix(.30,.1,G); skin=mix(skin,vec3(.62,.24,.27),bl*.5);
   skin=mix(skin,vec3(.93,.80,.79),cord*.75);
   float eye=E>.5?smoothstep(.075,.05,length(vec3(rr(p).xy,abs(p.z))-vec3(-.42,.27,.17))):0.; skin=mix(skin,vec3(.10,.08,.12),eye*.85); vec3 c=skin*(L1*1.08*w1*w1*sh+vec3(.30,.15,.14))*ao;
   c+=skin*L2*max(0.,dot(n,l2))*.55*ao; c+=vec3(1.,.36,.24)*sss*.17*(1.-cord*.6); c+=L2*rim*.62*ao;
-  float sp=pow(max(0.,dot(reflect(rd,n),l1)),24.);c+=L1*sp*.16*sh;
+  vec3 hc=E>.5?vec3(-.06,-.06,.12):vec3(.05,.0,.13); float hg=exp(-dot(p-hc,p-hc)*(E>.5?34.:17.))*H*(1.-cord); c+=vec3(1.,.16,.10)*hg*.85; float sp=pow(max(0.,dot(reflect(rd,n),l1)),24.);c+=L1*sp*.16*sh;
   c=c/(c*.32+.80);c=pow(clamp(c,0.,1.),vec3(.88)); gl_FragColor=vec4(c,1.);
 }
 </script>
@@ -293,7 +303,7 @@ const P={
  baby:'<circle cx="12" cy="8" r="5"/><path d="M8 13c-3 2-3 8 4 8s7-6 4-8M10 8.5h.01M14 8.5h.01"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M4 10h16M9 3v4M15 3v4"/>',food:'<path d="M12 21c-5 0-8-4-8-8 0-3 2-5 4.500-5 1.500 0 2.500 1 3.500 1s2-1 3.500-1C18 8 20 10 20 13c0 4-3 8-8 8zM12 9c0-3 1-5 3-6"/>',me:'<path d="M12 20s-7.500-4.500-7.500-10.200A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.500C19.500 15.500 12 20 12 20z"/>',
  drop:'<path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"/>',pill:'<rect x="2.500" y="8" width="19" height="8" rx="4"/><path d="M12 8v8"/>',scan:'<path d="M9 4h6l5 12a9 9 0 0 1-16 0z"/><path d="M8.500 13c2-2.500 5-2.500 7 0"/>',syr:'<path d="m14 4 6 6M17 7l-9 9-3 .5.500-3 9-9M5 19l-2 2M11 9l3 3"/>',tube:'<path d="M8 3h8M9.500 3v14a2.500 2.500 0 0 0 5 0V3M9.500 12h5"/>',paper:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>',bag:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2M12 12v4M10 14h4"/>',
  ear:'<path d="M7 10a5 5 0 0 1 10 0c0 4-4 4-4 8a3 3 0 0 1-5 2M10 10a2 2 0 0 1 4 0c0 2-2 2-2 4"/>',hand:'<path d="M8 12V6a1.500 1.500 0 0 1 3 0v5-7a1.500 1.500 0 0 1 3 0v7-5a1.500 1.500 0 0 1 3 0v8c0 4-2 7-6 7s-5-2-7-6c-1-2 1-3 2-2z"/>',ruler:'<path d="M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',look:'<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6V4M15 6V4"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',arr:'<path d="M4 12h16M14 6l6 6-6 6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',sos:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
- sick:'<circle cx="12" cy="12" r="9"/><path d="M8.500 10h.01M15.500 10h.01M8 16c1-1.500 2-1.500 3 0s2 1.500 3 0 1.500-1.500 2-.5"/>',fire:'<path d="M12 21c-4 0-7-2.600-7-6.600 0-2.600 1.500-4 2.600-5.700.4 1.500 1 2.300 2 2.800C9.300 8 10.500 5 13.500 3c0 3.500 5.500 5.600 5.500 11.400 0 4-3 6.600-7 6.600z"/><path d="M12 21c-1.700 0-2.800-1.200-2.800-2.800 0-1.800 1.500-2.500 2.800-4.200 1.300 1.700 2.800 2.400 2.800 4.200 0 1.600-1.100 2.800-2.800 2.800z"/>',leg:'<path d="M10 3v8l-2 7a2 2 0 0 0 2 3h7M15 3v7l-1 7M18 8l3-1M18 12l3 1"/>',moon:'<path d="M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/>',list:'<path d="m4 6 1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 6h8M12 13h8M12 20h8"/>',house:'<path d="M4 11 12 4l8 7v9H4zM10 20v-5h4v5"/>',belly:'<path d="M9 3v5c0 2 6 3 6 8 0 3-2 5-6 5M9 12c-1 1-2 1-3 1"/><circle cx="15" cy="15" r="0"/>'};
+ sick:'<circle cx="12" cy="12" r="9"/><path d="M8.500 10h.01M15.500 10h.01M8 16c1-1.500 2-1.500 3 0s2 1.500 3 0 1.500-1.500 2-.5"/>',turn:'<path d="M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5M12 17l3-3M12 17l3 3"/>',fire:'<path d="M12 21c-4 0-7-2.600-7-6.600 0-2.600 1.500-4 2.600-5.700.4 1.500 1 2.300 2 2.800C9.300 8 10.500 5 13.500 3c0 3.500 5.500 5.600 5.500 11.400 0 4-3 6.600-7 6.600z"/><path d="M12 21c-1.700 0-2.800-1.200-2.800-2.800 0-1.800 1.500-2.500 2.800-4.200 1.300 1.700 2.800 2.400 2.800 4.200 0 1.600-1.100 2.800-2.800 2.800z"/>',leg:'<path d="M10 3v8l-2 7a2 2 0 0 0 2 3h7M15 3v7l-1 7M18 8l3-1M18 12l3 1"/>',moon:'<path d="M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/>',list:'<path d="m4 6 1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 6h8M12 13h8M12 20h8"/>',house:'<path d="M4 11 12 4l8 7v9H4zM10 20v-5h4v5"/>',belly:'<path d="M9 3v5c0 2 6 3 6 8 0 3-2 5-6 5M9 12c-1 1-2 1-3 1"/><circle cx="15" cy="15" r="0"/>'};
 const I=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const W=[[0.1,0],[0.2,0],[0.6,0],[1,0],[1.6,1],[2.3,2],[3,4],[4,7],[5.4,14],[7.4,23],[8.7,43],[10,70],[11.6,100],[13,140],[14,190],[15,240],[25.6,300],[26.7,360],[27.8,430],[28.9,500],[30,600],[34.6,660],[35.6,760],[36.6,875],[37.6,1000],[38.6,1150],[39.9,1300],[41.1,1500],[42.4,1700],[43.7,1900],[45,2100],[46.2,2400],[47.4,2600],[48.6,2900],[49.8,3100],[50.7,3300],[51.2,3500]];
 const DEV=[[8,"ear","Finger und Zehen bilden sich"],[11,"hand","Bewegt sich, du spürst es noch nicht"],[15,"hand","Kann am Daumen nuckeln"],[19,"ear","Hört dein Herz und deine Stimme"],[23,"drop","Schluckt und übt Verdauen"],[27,"ear","Reagiert auf bekannte Stimmen"],[31,"moon","Kann blinzeln, schläft und wacht"],[36,"drop","Übt das Atmen"],[41,"baby","Bereit für die Geburt"]];
@@ -308,18 +318,43 @@ const fd={apfel:'<path d="M31 15c0-7 3-10 7-12" stroke="#7a4a2a" stroke-width="3
 const F={apfel:["Apfel","ok","Ja!","Nur gut waschen.",""],brie:["Brie","warn","Vorsicht","Rinde ab oder heiß überbacken.","Lieber: Bergkäse"],sushi:["Sushi","no","Nein","Roher Fisch.","Lieber: mit Gurke oder Avocado"],kaffee:["Kaffee","warn","Vorsicht","Höchstens 2 Tassen am Tag.",""],salami:["Salami","no","Nein","Rohe Wurst.","Lieber: Kochschinken, erhitzt"],ei:["Ei","ok","Ja!","Wenn es ganz fest gekocht ist.",""]};
 const face=k=>`<svg class="f" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="42" fill="#fff"/><circle cx="31" cy="38" r="5.500" fill="var(--k)"/><circle cx="59" cy="38" r="5.500" fill="var(--k)"/><path d="${k==="ok"?"M27 54q18 20 36 0":k==="warn"?"M29 60h32":"M28 66q17-18 34 0"}" stroke="var(--k)" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
 const MX=[["sick","Übel","Zwieback noch im Bett essen."],["fire","Brennen","Kleine Portionen, abends leicht."],["leg","Krampf","Waden vor dem Schlafen dehnen."],["moon","Müde","Eisen essen, Vitamin C dazu."],["belly","Fest","Leinsamen und viel Wasser."]];
-const S={look:"a",mode:"app",tab:"baby",w:20,water:3,vit:[1,0],land:"DE",food:"brie",mx:-1,note:2,sheet:0,cmp:0,step:0,bday:0};
+const S={turned:0,look:"a",mode:"app",tab:"baby",w:20,water:3,vit:[1,0],land:"DE",food:"brie",mx:-1,note:2,sheet:0,cmp:0,step:0,bday:0};
 const LK={a:[[1,.86,.74],[1,.5,.36],[.86,.56,.47]],b:[[1,.95,.9],[1,.62,.52],[.93,.64,.56]],c:[[.80,.84,1.06],[.62,.55,1.05],[.86,.60,.58]]};
 const G=w=>Math.max(0,Math.min(1,(w-9)/29));
 /* 3D */
 let gl,U={},cv,tcur=0,gcur=G(20),raf=0,px=440;
-const mk=()=>{cv=document.createElement("canvas");cv.id="gl";cv.setAttribute("role","img");cv.setAttribute("aria-label","Animierte Babyfigur");
+const mk=()=>{cv=document.createElement("canvas");cv.id="gl";cv.setAttribute("role","img");cv.setAttribute("aria-label","Drehbare 3D-Babyfigur, Pfeiltasten drehen");
  gl=cv.getContext("webgl",{premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});if(!gl)return false;
  const p=gl.createProgram();for(const[t,c]of[[gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"],[gl.FRAGMENT_SHADER,$("#frag").textContent]]){const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.log(gl.getShaderInfoLog(o));return false}gl.attachShader(p,o)}
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- for(const n of["R","T","G","E","C","L1","L2","SK"])U[n]=gl.getUniformLocation(p,n);return true};
-const draw=(n,t,g,e,c,lk)=>{if(cv.width!==n){cv.width=cv.height=n}gl.viewport(0,0,n,n);gl.uniform2f(U.R,n,n);gl.uniform1f(U.T,t);gl.uniform1f(U.G,g);gl.uniform1f(U.E,e);gl.uniform1f(U.C,c);const L=LK[lk];gl.uniform3fv(U.L1,L[0]);gl.uniform3fv(U.L2,L[1]);gl.uniform3fv(U.SK,L[2]);gl.drawArrays(gl.TRIANGLES,0,3)};
+ for(const n of["R","Q","H","T","G","E","C","L1","L2","SK"])U[n]=gl.getUniformLocation(p,n);return true};
+const draw=(n,t,g,e,c,lk,q=[.38,-.06],h=0)=>{if(cv.width!==n){cv.width=cv.height=n}gl.viewport(0,0,n,n);gl.uniform2f(U.R,n,n);gl.uniform2f(U.Q,q[0],q[1]);gl.uniform1f(U.H,h);gl.uniform1f(U.T,t);gl.uniform1f(U.G,g);gl.uniform1f(U.E,e);gl.uniform1f(U.C,c);const L=LK[lk];gl.uniform3fv(U.L1,L[0]);gl.uniform3fv(U.L2,L[1]);gl.uniform3fv(U.SK,L[2]);gl.drawArrays(gl.TRIANGLES,0,3)};
 const has=mk();if(!has){cv=new Image();cv.id="fb";cv.alt="Babyfigur";cv.src=FB}
+/* Drehen */
+const rot={y:.38,x:-.06,v:0,d:null,t:0};
+if(has){cv.tabIndex=0;
+ cv.addEventListener("pointerdown",e=>{if(S.mode!=="app")return;rot.d=[e.clientX,e.clientY,0];rot.v=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener("pointermove",e=>{if(!rot.d)return;const dx=e.clientX-rot.d[0],dy=e.clientY-rot.d[1];rot.d=[e.clientX,e.clientY,rot.d[2]+Math.abs(dx)+Math.abs(dy)];rot.y+=dx*.0105;rot.v=dx*.0105*.6;rot.x=Math.max(-1.3,Math.min(1.3,rot.x-dy*.008));if(rot.d[2]>30&&!S.turned){S.turned=1;$(".turn",scr)?.remove()}loop()});
+ const end=e=>{if(!rot.d)return;const m=rot.d[2];rot.d=null;if(e.type==="pointercancel")return;if(m<7){const n=Date.now();if(n-rot.t<320){rot.y=.38;rot.x=-.06;rot.v=0;S.sheet=0;rot.t=0;paint();return}rot.t=n;S.sheet=1;paint()}};
+ cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+ cv.addEventListener("keydown",e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!k)return;e.preventDefault();rot.y+=k[0];rot.x=Math.max(-1.3,Math.min(1.3,rot.x+k[1]));loop()})}
+/* Herzschlag: Tempo je Woche (Radiopaedia: ca. 110 in Woche 6, 170 in Woche 10, 150 in Woche 14, 140 in Woche 20, 130 am Termin) */
+const HR=[[6,110],[10,170],[14,150],[20,140],[40,130]];
+const bpm=w=>{for(let i=1;i<HR.length;i++)if(w<=HR[i][0]){const[a,b]=HR[i-1],[c,d]=HR[i];return Math.round(b+(d-b)*(Math.max(a,w)-a)/(c-a))}return 130};
+const snd={on:false,tone:"dumpf",c:null,out:null,next:0,q:[],last:0,tm:0};
+const noise=c=>{const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=(v+.02*(Math.random()*2-1))/1.02;d[i]=v*3.5}return b};
+const TONE={dumpf:{lp:300,f:[104,50],h:.5,a:.007,r:.15,n:.05},weich:{lp:190,f:[86,46],h:.3,a:.018,r:.2,n:.09}};
+const hit=(c,out,t,vol,k,hi)=>{ // ein Schlag: tiefer Ton mit fallender Höhe, plus Oberton, damit kleine Lautsprecher ihn wiedergeben
+ if(k==="echo"){const s=c.createBufferSource();s.buffer=c._w||(c._w=(()=>{const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})());const f=c.createBiquadFilter();f.type="bandpass";f.Q.value=2.2;f.frequency.setValueAtTime(hi?420:300,t);f.frequency.linearRampToValueAtTime(hi?620:520,t+.05);f.frequency.linearRampToValueAtTime(260,t+.17);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*.85,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.18);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*.6,.22);return}
+ const T=TONE[k],l=c.createBiquadFilter();l.type="lowpass";l.frequency.value=T.lp*(hi?1.2:1);l.connect(out);
+ for(const[m,v,ty]of[[1,1,"sine"],[2,T.h,"triangle"]]){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(T.f[0]*m*(hi?1.25:1),t);o.frequency.exponentialRampToValueAtTime(T.f[1]*m*(hi?1.25:1),t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*v,t+T.a);g.gain.exponentialRampToValueAtTime(.0008,t+T.a+T.r*(hi?.7:1));o.connect(g).connect(l);o.start(t);o.stop(t+.4)}};
+const VOL={dumpf:.62,weich:.8,echo:3.4};
+const beat=(c,out,t,w,k)=>{const p=60/bpm(w),v=VOL[k];hit(c,out,t,v,k,0);hit(c,out,t+p*.36,v*.58,k,1);return p};
+const room=c=>{const o=c.createGain();o.gain.value=.9;const z=c.createDynamicsCompressor();o.connect(z).connect(c.destination);const s=c.createBufferSource();s.buffer=noise(c);s.loop=true;const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=240;const g=c.createGain();g.gain.value=.10;s.connect(f).connect(g).connect(o);s.start();return o};
+const tick=()=>{if(!snd.on)return;const c=snd.c;while(snd.next<c.currentTime+.35){snd.q.push(snd.next);snd.next+=beat(c,snd.out,snd.next,S.w,snd.tone)}snd.tm=setTimeout(tick,90)};
+const heartOn=async()=>{try{if(!snd.c){snd.c=new(window.AudioContext||window.webkitAudioContext)();snd.out=room(snd.c)}await snd.c.resume();snd.on=true;snd.q=[];snd.next=snd.c.currentTime+.08;tick()}catch(_){say("Ton geht hier nicht")}};
+const heartOff=()=>{if(!snd.on)return;snd.on=false;clearTimeout(snd.tm);snd.c?.suspend();const b=$("[data-heart]",scr);if(b){b.classList.remove("on");b.setAttribute("aria-pressed","false")}};
+const heart=now=>{let age;if(snd.on){const t=snd.c.currentTime;while(snd.q.length&&snd.q[0]<=t){snd.last=snd.q.shift();try{navigator.vibrate?.(16)}catch(_){}}age=t-snd.last}else{const p=60/bpm(S.w);age=(now/1000)%p}return S.mode==="da"||age<0?0:Math.min(1,age/.03)*Math.exp(-age*8)};
 /* Handy */
 const scr=$("#scr");
 const nav=()=>`<nav>${[["baby","Baby","baby"],["term","Termine","cal"],["food","Essen","food"],["me","Ich","me"]].map(([k,l,i])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${I(i)}${l}</button>`).join("")}</nav>`;
@@ -327,9 +362,9 @@ const bubbles=()=>[[40,9,0],[95,14,3],[210,8,5],[280,13,1.500],[320,7,6.500]].ma
 const fmt=n=>String(n).replace(".",",");
 const V={
  baby(){const[c,g]=W[S.w-4],d=S.water/6*100,v=S.vit.reduce((a,b)=>a+b)/2*100;
-  return`<div class="view"><div class="stage ${S.cmp?"cmp":""}">${bubbles()}<svg class="hand" width="120" height="210" viewBox="0 0 120 210" aria-hidden="true"><g fill="none" stroke="rgb(255 255 255/.55)" stroke-linecap="round"><path d="M34 100V40M56 98V22M78 98V32M99 104V56" stroke-width="18"/><path d="M34 140 12 108" stroke-width="20"/><path d="M58 128v40" stroke-width="66"/></g></svg><span id="slot"></span>
-  <div class="top"><div><small>Woche</small><div class="num">${S.w}</div></div><button class="g" data-cmp aria-pressed="${!!S.cmp}">${I(S.cmp?"baby":"hand")}Größe</button></div>
-  <div class="low"><div class="meas"><span class="g">${I("ruler")}${fmt(c)} cm</span><span class="g">${g>=1000?fmt(Math.round(g/100)/10)+" kg":g?g+" g":"unter 1 g"}</span></div>
+  return`<div class="view"><div class="stage ${S.cmp?"cmp":""}">${bubbles()}<div class="puls"></div><svg class="hand" width="120" height="210" viewBox="0 0 120 210" aria-hidden="true"><g fill="none" stroke="rgb(255 255 255/.55)" stroke-linecap="round"><path d="M34 100V40M56 98V22M78 98V32M99 104V56" stroke-width="18"/><path d="M34 140 12 108" stroke-width="20"/><path d="M58 128v40" stroke-width="66"/></g></svg><span id="slot"></span>
+  <div class="top"><div><small>Woche</small><div class="num">${S.w}</div></div><button class="g" data-cmp aria-pressed="${!!S.cmp}">${I(S.cmp?"baby":"hand")}Größe</button></div>${S.turned||S.cmp?"":`<div class="turn">${I("turn")}drehen</div>`}
+  <div class="low"><div class="meas"><span class="g">${I("ruler")}${fmt(c)} cm</span><span class="g">${g>=1000?fmt(Math.round(g/100)/10)+" kg":g?g+" g":"unter 1 g"}</span><button class="g ${snd.on?"on":""}" data-heart aria-pressed="${snd.on}" aria-label="Herzschlag hören">${I("me")}<span id="bpm">${bpm(S.w)}</span></button></div>
   <input type="range" id="wk" min="6" max="40" value="${S.w}" aria-label="Woche wählen" style="--f:${(S.w-6)/34*100}%">
   <div class="three"><button data-tab="me"><span class="ring" style="--c:#3f8fd8;--v:${d}%"><span>${I("drop")}</span></span>${S.water} / 6</button><button data-tab="me"><span class="ring" style="--c:var(--p-ac);--v:${v}%"><span>${I("pill")}</span></span>${S.vit.filter(Boolean).length} / 2</button><button data-tab="term"><span class="ring" style="--c:var(--ok);--v:80%"><span>${I("scan")}</span></span>in 3 Tagen</button></div></div>
   </div>${S.sheet?sheet():""}</div>`},
@@ -360,34 +395,31 @@ const zoom=()=>{const st=$(".stage",scr);if(!st)return;if(S.mode==="da"){cv.styl
  const crl=S.w<20?c:c*.66;if(S.cmp){const k=Math.min(9.500,255/Math.max(crl,18));cv.style.setProperty("--z",Math.max(.045,crl*k/285));cv.style.setProperty("left","66%");h.style.transform=`translate(calc(-50% - 84px),-50%) scale(${18*k/210})`}
  else cv.style.setProperty("--z",(.62+.38*Math.pow((S.w-6)/34,.6)).toFixed(3))};
 const paint=()=>{const y=$(".view",scr)?.scrollTop||0,same=scr.dataset.k===S.mode+S.tab+S.step;scr.dataset.k=S.mode+S.tab+S.step;
- scr.innerHTML=(S.mode==="app"?V[S.tab]()+nav():V[S.mode]());const sl=$("#slot",scr);if(sl){sl.replaceWith(cv);cv.style.cursor="pointer";zoom()}if(same)$(".view",scr).scrollTop=y;loop()};
+ scr.innerHTML=(S.mode==="app"?V[S.tab]()+nav():V[S.mode]());const sl=$("#slot",scr);if(sl){sl.replaceWith(cv);zoom()}if(same)$(".view",scr).scrollTop=y;loop()};
 const say=t=>{$(".toast",scr)?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;scr.append(d);setTimeout(()=>d.remove(),2200)};
 const still=matchMedia("(prefers-reduced-motion:reduce)");let last=0,slow=0;
-const frame=now=>{raf=0;if(!has||!cv.isConnected||document.hidden)return;if(now-last>31||!last){const dt=last?Math.min(.1,(now-last)/1000):0;if(last&&dt>.075&&++slow>6&&px>200){px-=80;slow=0}last=now;tcur+=dt;gcur+=(G(S.mode==="da"?40:S.w)-gcur)*.14;const e=S.w<9&&S.mode!=="da";draw(px,tcur,gcur,e?1:0,S.mode==="da"?0:1,S.look)}if(!still.matches||Math.abs(G(S.w)-gcur)>.005)raf=requestAnimationFrame(frame)};
-const loop=()=>{if(!raf)raf=requestAnimationFrame(frame)};document.addEventListener("visibilitychange",()=>{last=0;loop()});
-scr.addEventListener("click",e=>{if(e.target===cv&&S.mode==="app"){S.sheet=1;return paint()}const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if("tab"in d){S.tab=d.tab;S.sheet=0}else if("cmp"in d)S.cmp^=1;else if("close"in d)S.sheet=0;else if("food"in d)S.food=d.food;
+const frame=now=>{raf=0;if(!has||!cv.isConnected||document.hidden)return;if(now-last>31||!last){const dt=last?Math.min(.1,(now-last)/1000):0;if(last&&dt>.075&&++slow>6&&px>200){px-=80;slow=0}last=now;tcur+=dt;gcur+=(G(S.mode==="da"?40:S.w)-gcur)*.14;const e=S.w<9&&S.mode!=="da";const h=heart(now);const pu=$(".puls",scr);if(pu)pu.style.opacity=h*(snd.on?.8:.25);if(!rot.d){rot.y+=rot.v;rot.v*=.94}draw(px,tcur,gcur,e?1:0,S.mode==="da"?0:1,S.look,S.mode==="da"?[.38,-.06]:[rot.y,rot.x],h*(snd.on?1:.45))}if(!still.matches||Math.abs(G(S.w)-gcur)>.005)raf=requestAnimationFrame(frame)};
+const loop=()=>{if(!raf)raf=requestAnimationFrame(frame)};document.addEventListener("visibilitychange",()=>{if(document.hidden)heartOff();last=0;loop()});
+scr.addEventListener("click",e=>{if(e.target===cv)return;const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if("heart"in d){if(snd.on)heartOff();else heartOn().then(()=>{paint();if(!snd.told){snd.told=1;say("Nachgestellt, nicht das echte Herz")}});return}if("tab"in d){S.tab=d.tab;S.sheet=0;heartOff()}else if("cmp"in d)S.cmp^=1;else if("close"in d)S.sheet=0;else if("food"in d)S.food=d.food;
  else if("water"in d){S.water=S.water>=6?0:S.water+1;paint();if(S.water===6)say("Geschafft! Das Baby freut sich.");return}
  else if("vit"in d)S.vit[d.vit]^=1;else if("mx"in d){S.mx=S.mx===+d.mx?-1:+d.mx;if(S.mx>=0){S.note++;paint();return say("Steht auf dem Arzt-Zettel")}}
  else if("note"in d){S.note++;paint();return say("Frage auf dem Arzt-Zettel")}else if("term"in d){TERM[S.land][d.term][3]=1;paint();return say("Abgehakt")}
  else if("land"in d)S.land=d.land;else if("go"in d){if(S.step<2)S.step++;else{S.step=0;setMode("app");return}}else if("tgl"in d){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.style.outline=on?"4px solid var(--p-ac)":"";return}
  else if("say"in d)return say(d.say);paint();if("cmp"in d)zoom()});
-scr.addEventListener("input",e=>{if(e.target.id!=="wk")return;S.w=+e.target.value;S.sheet=0;const[c,g]=W[S.w-4];e.target.style.setProperty("--f",(S.w-6)/34*100+"%");$(".top .num",scr).textContent=S.w;const m=$$(".meas .g",scr);m[0].innerHTML=I("ruler")+fmt(c)+" cm";m[1].textContent=g>=1000?fmt(Math.round(g/100)/10)+" kg":g?g+" g":"unter 1 g";$(".sheet",scr)?.remove();zoom();loop()});
+scr.addEventListener("input",e=>{if(e.target.id!=="wk")return;S.w=+e.target.value;S.sheet=0;const[c,g]=W[S.w-4];e.target.style.setProperty("--f",(S.w-6)/34*100+"%");$(".top .num",scr).textContent=S.w;const m=$$(".meas .g",scr);m[0].innerHTML=I("ruler")+fmt(c)+" cm";m[1].textContent=g>=1000?fmt(Math.round(g/100)/10)+" kg":g?g+" g":"unter 1 g";$(".sheet",scr)?.remove();$("#bpm",scr).textContent=bpm(S.w);zoom();loop()});
 const press=(box,b)=>$$("button",box).forEach(x=>x.setAttribute("aria-pressed",x===b));
-$("#looks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.look=b.dataset.l;$("#hero").dataset.look=S.look;press($("#looks"),b);loop()});
-const setMode=m=>{S.mode=m;S.sheet=0;if(m==="app")S.tab="baby";press($("#modes"),$(`#modes [data-m=${m}]`));last=0;paint()};
+$("#tones").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;snd.tone=b.dataset.t;press($("#tones"),b);if(S.mode!=="app"||S.tab!=="baby")setMode("app");if(!snd.on)heartOn().then(paint)});
+const setMode=m=>{heartOff();S.mode=m;S.sheet=0;if(m==="app")S.tab="baby";press($("#modes"),$(`#modes [data-m=${m}]`));last=0;paint()};
 $("#modes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
 /* Inhalte */
 $("#worlds").innerHTML=[["#c23f30","baby","Baby","Wie geht es meinem Baby?",["Woche und Countdown","Lebendiges Baby","Größe neben der Hand *","Was es schon kann","Sein Lächeln zeigt, wie dein Tag läuft"]],["#8a2c5c","cal","Termine","Was steht an?",["Kalender für DE und FR *","Eigene Termine","In den Handy-Kalender *","Erinnerungen","Wochenbett-Termine *"]],["#2f7a55","food","Essen","Was darf ich essen?",["896 Lebensmittel, grün gelb rot","Restaurant-Küchen","176 Rezepte, Favoriten","Lust auf …","Allergien"]],["#2c5f94","me","Ich","Wie geht es mir?",["Trinken und Vitamine","Beschwerden","Checklisten *","Arzt-Zettel *","Sofort anrufen *"]]].map(([c,i,t,q,l])=>`<div style="background:${c}"><span style="font-size:34px">${I(i)}</span><h3 style="font-size:28px">${t}</h3><b>${q}</b><ul>${l.map(x=>`<li>${x.replace(" *",'<span class="neu">neu</span>')}</li>`).join("")}</ul></div>`).join("");
 $("#chains").innerHTML=[[["cal","Geburtstermin"],["baby","Woche und Baby"],["scan","Alle Termine"],["pot","Passende Rezepte"]],[["fire","Sodbrennen angetippt"],["me","Ein Tipp als Bild"],["pot","Milde Rezepte"],["paper","Steht auf dem Arzt-Zettel"]],[["food","Sushi ist rot"],["ok","Was geht stattdessen"],["pot","Rezept dazu"]],[["scan","Termin naht"],["paper","Deine Fragen auf einer Seite"],["cal","Handy erinnert am Vortag"],["ok","Abhaken zeigt den nächsten"]],[["drop","Glas und Vitamine"],["baby","Baby lächelt mehr"],["ok","Keine Erinnerung mehr nötig"]],[["baby","Baby ist da"],["house","App schaltet auf Wochenbett"],["cal","Neue Termine ab Geburtstag"],["list","Papierkram-Liste"]]].map(c=>`<div class="chain">${c.map(([i,t])=>`<span>${I(i)}${t}</span>`).join(I("arr"))}</div>`).join("");
-const ST=[[5,"0,2 cm","embryo","A tiny pale embryo, about 2 mm, inside a round translucent gestational sac with a small yolk sac. No face, no limbs yet."],[6,"0,6 cm","embryo","C-shaped embryo, about 6 mm, large bent head, visible heart bulge, tiny arm buds, short tail."],[8,"1,6 cm","embryo","About 1.6 cm, very large head bent onto the chest, dark eye spots, paddle-shaped hands with first finger ridges, short legs, tail almost gone."],[10,"3 cm","fetus","About 3 cm, clearly human, head almost half of the body length, separate fingers, closed eyelids, very thin skin."],[12,"5,4 cm","fetus","About 5.4 cm, large head, formed fingers and toes, thin translucent skin, very slender limbs."],[16,"11,6 cm","fetus","About 11.6 cm, head about a third of the body, thin skin with fine blood vessels, slender arms and legs, no body fat."],[20,"25,6 cm","fetus","About 25.6 cm from head to heel, slender body, fine downy hair, eyebrows visible, one hand near the mouth."],[24,"30 cm","fetus","About 30 cm, reddish slightly wrinkled skin, fully formed face with eyelashes, still thin."],[28,"37,6 cm","fetus","About 37.6 cm, smoother skin, first body fat, some hair on the head."],[32,"42,4 cm","fetus","About 42.4 cm, rounder arms and legs, smooth pink skin, more hair."],[36,"47,4 cm","fetus","About 47.4 cm, chubby cheeks and limbs, smooth skin, tightly curled."],[40,"51,2 cm","fetus","About 51.2 cm, full-term baby, round cheeks, plump body, soft hair, tightly curled."]];
-const prm=s=>`Photorealistic medical 3D illustration of a human ${s[2]} at ${s[0]} weeks of gestational age, counted from the last menstrual period. ${s[3]} Anatomically accurate proportions and exactly five fingers and toes where they are formed. Floating peacefully in the womb, side view facing left, curled up, eyes closed, umbilical cord leaving the belly toward the lower left. Soft warm backlight in coral and amber, gently translucent skin, calm and dignified mood. Whole body visible with a generous margin, centered, square image, plain dark burgundy background. No text, no instruments, no blood.${s[0]===20?"":" Use the 20-week image from this chat as reference: same baby, same camera angle, same light, same style."}`;
+const ST=[6,8,10,12,16,20,24,28,32,36,40].map(w=>[w,fmt(W[w-4][0])+" cm"]);
 $("#strip").innerHTML=ST.map((s,i)=>`<button data-i="${i}" aria-pressed="${s[0]===20}"><canvas width="224" height="224"></canvas>Woche ${s[0]}<small>${s[1]}</small></button>`).join("");
-const show=i=>{$("#ptxt").textContent=prm(ST[i]);press($("#strip"),$$("#strip button")[i])};show(6);
-$("#strip").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
-$("#copy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#ptxt").textContent);e.target.textContent="Kopiert"}catch(_){const r=document.createRange();r.selectNodeContents($("#ptxt"));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent="Markiert, jetzt kopieren"}setTimeout(()=>e.target.textContent="Kopieren",2500)});
-$$("#strip canvas").forEach((c,i)=>{const s=ST[i],z=.72+.5*Math.pow((s[0]-5)/35,.6),x=c.getContext("2d"),n=224*z;const put=o=>x.drawImage(o,(224-n)/2,(224-n)/2,n,n);if(has){draw(224,3+i*.4,G(s[0]),s[0]<9?1:0,1,"a");put(cv)}else{const m=new Image();m.onload=()=>put(m);m.src=FB}});
-const PLAN=[["Grundlagen entscheiden","Farbwelt, Name, Testbild Woche 20, die zwei Ergänzungen.","Du"],["Gerüst bauen","Neue Adresse, vier Welten, erster Start mit Land, Termin und Allergien, Deutsch und Französisch, Übernahme der alten Daten.","Claude"],["Welt Baby","Bilder oder 3D-Figur einbauen, Wochen wischen, Größe neben der Hand, was es schon kann.","Claude, Bilder von dir"],["Welt Termine","Deutscher und französischer Kalender, eigene Termine, Speichern im Handy-Kalender mit Erinnerung, Arzt-Zettel.","Claude"],["Welt Essen","Suche mit großem Gesicht in Grün, Gelb, Rot, Bilder statt Listen, Rezepte, Lust auf …, Alternativen.","Claude"],["Welt Ich","Glas, Vitamine, Beschwerden, Checklisten, Sofort anrufen.","Claude"],["Wochenbett","Die ersten 8 Wochen für beide Länder: Untersuchungen, Hebamme, Papiere, Rückbildung, Essen beim Stillen.","Claude"],["Prüfen und umziehen","Test mit deiner Frau und Freundinnen, neue Prüfliste für Hebamme und Sage-femme, dann Wechsel.","Ihr und die Hebamme"],["In die Stores","App-Hülle mit Erinnerungen direkt vom Handy, Datenschutz und Impressum, Konten bei Apple und Google, 14 Tage Test, Einreichen.","Claude, Konten von dir"]];
+$("#strip").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("#strip"),b);S.w=ST[b.dataset.i][0];setMode("app");$(".phone").scrollIntoView({behavior:still.matches?"auto":"smooth",block:"center"})});
+$$("#strip canvas").forEach((c,i)=>{const s=ST[i],z=.72+.5*Math.pow((s[0]-6)/34,.6),x=c.getContext("2d"),n=224*z;const put=o=>x.drawImage(o,(224-n)/2,(224-n)/2,n,n);if(has){draw(224,3+i*.4,G(s[0]),s[0]<9?1:0,1,"a");put(cv)}else{const m=new Image();m.onload=()=>put(m);m.src=FB}});
+const PLAN=[["Grundlagen entscheiden","Fertig: warmes Licht, 3D-Figur, Herzton. Offen: Name und die Punkte unten.","Wir beide"],["Gerüst bauen","Neue Adresse, vier Welten, erster Start mit Land, Termin und Allergien, Deutsch und Französisch, Übernahme der alten Daten.","Claude"],["Welt Baby","3D-Figur zum Drehen, Herzton, Wochen schieben, Größe neben der Hand, was es schon kann.","Claude"],["Welt Termine","Deutscher und französischer Kalender, eigene Termine, Speichern im Handy-Kalender mit Erinnerung, Arzt-Zettel.","Claude"],["Welt Essen","Suche mit großem Gesicht in Grün, Gelb, Rot, Bilder statt Listen, Rezepte, Lust auf …, Alternativen.","Claude"],["Welt Ich","Glas, Vitamine, Beschwerden, Checklisten, Sofort anrufen.","Claude"],["Wochenbett","Die ersten 8 Wochen für beide Länder: Untersuchungen, Hebamme, Papiere, Rückbildung, Essen beim Stillen.","Claude"],["Prüfen und umziehen","Test mit deiner Frau und Freundinnen, neue Prüfliste für Hebamme und Sage-femme, dann Wechsel.","Ihr und die Hebamme"],["In die Stores","App-Hülle mit Erinnerungen direkt vom Handy, Datenschutz und Impressum, Konten bei Apple und Google, 14 Tage Test, Einreichen.","Claude, Konten von dir"]];
 let done={};try{done=JSON.parse(localStorage.getItem("konzept-plan")||"{}")}catch(_){}
 $("#plan").innerHTML=PLAN.map((p,i)=>`<label class="step"><input type="checkbox" id="st${i}" ${done[i]?"checked":""}><div><h3>${i+1}. ${p[0]}</h3><p>${p[1]}</p></div><span class="who">${p[2]}</span></label>`).join("");
 $("#plan").addEventListener("change",e=>{done[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem("konzept-plan",JSON.stringify(done))}catch(_){}});

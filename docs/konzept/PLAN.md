@@ -8,18 +8,19 @@ Anklickbarer Entwurf: `docs/konzept/index.html`
 - Aufbau „Vier Welten“: **Baby**, **Termine**, **Essen**, **Ich**. Alle bisherigen Funktionen bleiben.
 - Rund 30 Wörter pro Bildschirm, Bilder und Animation zuerst, Text erst nach dem Antippen.
 - Keine Früchte mehr. Baby realistisch und animiert, Größe neben einer Hand.
-- Bilder kommen vom Nutzer aus ChatGPT (12 Stadien). Alternative: 3D-Figur aus dem Entwurf.
+- Farbwelt „Warmes Licht“.
+- Baby als eigene 3D-Figur (`quellen/baby.glsl`), mit dem Finger von allen Seiten drehbar. Für die App in ein leichtes 3D-Modell umwandeln.
+- Herzton: gedämpft, im üblichen Tempo der Woche (110 in Woche 6, 170 in Woche 10, 150 in Woche 14, 140 in Woche 20, 130 am Termin; Radiopaedia). Als nachgestellt kennzeichnen. Drei Klangvarianten im Entwurf, Wahl offen.
 - Land Deutschland oder Frankreich, getrennt von der Sprache (DE, FR). Der deutsche Kalender steckt im Commit vor `2ae2d98`.
 - Neu dabei: Checklisten, Arzt-Zettel, ausgearbeiteter Terminkalender mit eigenen Terminen und Übernahme in den Handy-Kalender.
 - Nach der Geburt: Wochenbett, erste 8 Wochen.
 - Neuer Name für beide Sprachen.
 
-## Offen (Entscheidung Nutzer)
+## Offen
 
-1. Farbwelt: Warmes Licht, Heller Morgen oder Mondnacht
-2. Name: Lunou, Nestou, Mamalune, Lunabou (ohne Treffer in der App-Store-Suche DE/FR; Google Play und Marken noch prüfen)
-3. Testbild Woche 20, danach Bilder oder 3D-Figur
-4. „Sofort anrufen“ (Warnzeichen, Notruf) und stiller Modus: dabei?
+1. Name: Wunsch „Mamalune“, wird aber in Frankreich schon genutzt (MamaLune, Schwangerschaftsbegleitung, mamalune.fr). Ähnlich und ohne Treffer: Lunamou, Lunabou, Bidoulune, Nestilune. Markenregister vor der Festlegung prüfen.
+2. Herzton: Gedämpft, Ganz weich oder Wie beim Ultraschall
+3. Noch genau zu besprechen: Termine, Essen, Ich, Baby ist da, Sofort anrufen, stiller Modus, erster Start
 
 ## Schritte
 
